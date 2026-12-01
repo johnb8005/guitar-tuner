@@ -282,7 +282,8 @@ export function parseLocally(
     if (
       t.includes(s.id) ||
       t.includes(s.name.toLowerCase()) ||
-      (s.id === "lofi" && /lo-?fi|chill/.test(t))
+      (s.id === "lofi" && /lo-?fi|chill/.test(t)) ||
+      (s.id === "spa" && /\b(relax\w*|calm|meditat\w*|zen|massage)\b/.test(t))
     )
       set.style = s.id;
 

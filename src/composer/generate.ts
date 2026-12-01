@@ -979,18 +979,43 @@ function generateComp(piece: Piece, rng: Rng, style: StyleDef) {
         for (let t = 0; t < B; t += 0.5)
           hit(t, 0.3, voicing, v * (t % 1 === 0 ? 0.65 : 0.5));
         break;
+      case "flow": {
+        // Slow broken chords with the pedal down: each note rings until the
+        // chord changes. Quiet sections move in quarters, fuller ones in eighths.
+        const low = voicing[0]!;
+        const seq = [
+          low,
+          ...voicing.slice(1),
+          low + 12,
+          ...voicing.slice(1).reverse(),
+        ];
+        const pace = section.energy >= 0.6 ? 0.5 : 1;
+        for (let t = 0, i = 0; t < B; t += pace, i++) {
+          // Leave a gap now and then so the pattern breathes.
+          if (t > 0 && rng.chance(0.15)) continue;
+          keys.push({
+            track: "keys",
+            time: slot.time + t,
+            dur: B - t + 0.25,
+            midi: seq[i % seq.length]!,
+            vel: v * (t === 0 ? 0.8 : 0.6) * (0.9 + rng.next() * 0.15),
+          });
+        }
+        break;
+      }
     }
 
     // Pad: wide sustained voicing in a higher register
     const pad = voiceLead(chord, prevPad, 55, 79, 4);
     prevPad = pad;
+    const padLevel = style.id === "spa" ? 0.7 : 1; // strings stay in the background
     pad.forEach((m) =>
       pads.push({
         track: "pad",
         time: slot.time,
         dur: B,
         midi: m,
-        vel: 0.45 + section.energy * 0.2,
+        vel: (0.45 + section.energy * 0.2) * padLevel,
       }),
     );
     // Low fifth anchor for fullness
@@ -1133,6 +1158,16 @@ const DRUM_PATTERNS: Record<
       },
     ],
   },
+  // Barely-there percussion: a soft shaker, a ghosted kick and the odd rim.
+  spa: {
+    full: {
+      shaker: "o---g---o---g-g-",
+      kick: "g-------g-------",
+      rim: "------------g---",
+    },
+    light: { shaker: "g-------g-------" },
+    fills: [{ shaker: "--------o-g-g-g-" }],
+  },
   cinematic: {
     full: {
       tomLow: "X-----x-x-------",
@@ -1151,8 +1186,11 @@ function generateDrums(piece: Piece, rng: Rng, style: StyleDef): DrumEvent[] {
   const kit = DRUM_PATTERNS[style.drums];
   if (!kit) return out;
   const { sections } = piece;
+  // Spa percussion only joins the fuller sections, so most of a piece is
+  // piano and strings alone.
+  const minEnergy = style.drums === "spa" ? 0.7 : 0.45;
   sections.forEach((section, si) => {
-    if (section.energy < 0.45) return;
+    if (section.energy < minEnergy) return;
     const pattern = section.energy >= 0.7 ? kit.full : kit.light;
     for (let bar = 0; bar < section.bars; bar++) {
       const barTime = (section.startBar + bar) * BEATS_PER_BAR;
@@ -1197,7 +1235,12 @@ function generateDrums(piece: Piece, rng: Rng, style: StyleDef): DrumEvent[] {
             });
       }
     }
-    if (si > 0 && section.energy >= 0.6 && style.drums !== "jazz")
+    if (
+      si > 0 &&
+      section.energy >= 0.6 &&
+      style.drums !== "jazz" &&
+      style.drums !== "spa"
+    )
       out.push({
         track: "drums",
         time: section.startBar * BEATS_PER_BAR,

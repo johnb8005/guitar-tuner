@@ -13,15 +13,15 @@ export const TRACK_IDS: TrackId[] = [
 ];
 
 export type StyleId =
-  "pop" | "lofi" | "jazz" | "cinematic" | "classical" | "synthwave";
+  "pop" | "lofi" | "jazz" | "cinematic" | "classical" | "synthwave" | "spa";
 
 export type BassStyle =
   "pop8" | "walking" | "lofi" | "sustain" | "classical" | "octaves";
 export type CompStyle =
-  "pop" | "block" | "jazz" | "lofi" | "alberti" | "arp8" | "pulse";
+  "pop" | "block" | "jazz" | "lofi" | "alberti" | "arp8" | "pulse" | "flow";
 export type ArpStyle = "up16" | "ostinato8" | "cascade";
 export type DrumKit =
-  "pop" | "lofi" | "jazz" | "synthwave" | "cinematic" | "none";
+  "pop" | "lofi" | "jazz" | "synthwave" | "cinematic" | "spa" | "none";
 
 export type StyleDef = {
   id: StyleId;
@@ -393,6 +393,62 @@ export const STYLES: StyleDef[] = [
       arp: "pluck",
       bass: "analog-bass",
       drums: "electro-kit",
+    },
+  },
+  {
+    id: "spa",
+    name: "Spa",
+    blurb: "Slow piano in a big room, soft strings",
+    gradient: "from-teal-300 to-sky-500",
+    scale: "ionian",
+    tempo: 64,
+    swing: 0,
+    swingUnit: 16,
+    extension: "ninth",
+    splitBarChance: 0.03,
+    raiseLeadingTone: false,
+    // Plagal and stepwise loops that never push hard towards a dominant.
+    progressions: [
+      "1 4 1 4",
+      "1 5 6 4",
+      "4 1 4 1",
+      "1 3 4 1",
+      "6 4 1 5",
+      "1 2 4 1",
+      "4 5 6 1",
+      "1 6 4 4",
+      "4 6 1 5",
+      "1 4 6 5",
+      "2 4 1 1",
+      "6 5 4 1",
+    ],
+    // Few notes and long ones: a phrase leaves room for the reverb tail.
+    rhythms: [
+      "q - - -",
+      "q - q -",
+      "r q - -",
+      "q - - q",
+      "re - q -",
+      "q - re -",
+      "r re - q",
+      "ee q - -",
+      "q q - -",
+      "r q - q",
+    ],
+    cadenceRhythms: ["q - - -", "r q - -", "q - - r"],
+    melodyRange: [64, 84],
+    leadOctave: 72,
+    bass: "sustain",
+    comp: "flow",
+    arp: null,
+    drums: "spa",
+    instruments: {
+      lead: "grand-piano",
+      keys: "grand-piano",
+      pad: "string-ensemble",
+      arp: "harp",
+      bass: "grand-piano",
+      drums: "jazz-kit",
     },
   },
 ];
