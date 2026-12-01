@@ -60,8 +60,20 @@ export function mixForStyle(style: StyleId, prev?: Mix): Mix {
   }
   return {
     tracks,
-    reverb: style === "cinematic" ? 0.55 : style === "jazz" ? 0.3 : 0.4,
-    delay: style === "synthwave" ? 0.35 : style === "classical" ? 0.1 : 0.22,
+    reverb:
+      style === "spa"
+        ? 0.8
+        : style === "cinematic"
+          ? 0.55
+          : style === "jazz"
+            ? 0.3
+            : 0.4,
+    delay:
+      style === "synthwave"
+        ? 0.35
+        : style === "classical" || style === "spa"
+          ? 0.1
+          : 0.22,
     vinyl: style === "lofi",
   };
 }

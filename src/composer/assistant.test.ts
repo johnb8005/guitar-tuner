@@ -78,6 +78,11 @@ describe("parseLocally", () => {
     });
   });
 
+  test("spa by name or by mood", () => {
+    expect(parseLocally("spa music please", current()).set.style).toBe("spa");
+    expect(parseLocally("something relaxing", current()).set.style).toBe("spa");
+  });
+
   test("relative changes", () => {
     const c = current();
     const cmd = parseLocally("faster with more reverb", c);

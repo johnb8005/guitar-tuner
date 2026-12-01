@@ -112,6 +112,23 @@ describe("compose", () => {
     expect(p.chords[1]!.chord.token).toBe("4");
   });
 
+  test("spa is slow, piano-led and only lightly percussive", () => {
+    const p = compose(defaultSettings("spa", 3));
+    expect(p.settings.tempo).toBeLessThan(72);
+    expect(p.style.instruments.lead).toBe("grand-piano");
+    expect(p.style.instruments.keys).toBe("grand-piano");
+    // Percussion sits out the quiet sections and never hits hard.
+    const first = p.sections[0]!;
+    expect(
+      p.drums.some((d) => d.time < (first.startBar + first.bars) * 4),
+    ).toBe(false);
+    expect(p.drums.every((d) => d.vel <= 0.6)).toBe(true);
+    expect(p.drums.some((d) => d.drum === "crash")).toBe(false);
+    // Melody notes are sparse: on average at most about two per bar.
+    const lead = p.notes.filter((n) => n.track === "lead");
+    expect(lead.length / p.settings.bars).toBeLessThan(3);
+  });
+
   test("harmony chains are trained", () => {
     for (const s of STYLES)
       expect(harmonyChain(s.id).vocabulary.size).toBeGreaterThan(4);
