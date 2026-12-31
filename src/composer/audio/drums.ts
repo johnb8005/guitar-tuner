@@ -5,7 +5,12 @@ import type { DrumId } from "../generate";
 import { decay, filter, gain, noise, osc, shaper, type Ctx } from "./dsp";
 
 export type KitId =
-  "acoustic-kit" | "lofi-kit" | "jazz-kit" | "electro-kit" | "taiko-kit";
+  | "acoustic-kit"
+  | "lofi-kit"
+  | "jazz-kit"
+  | "electro-kit"
+  | "taiko-kit"
+  | "metal-kit";
 
 type KitParams = {
   kick: {
@@ -110,6 +115,22 @@ const KITS: Record<KitId, KitParams> = {
     hatDecay: 0.05,
     toms: [62, 85, 120],
     tomDecay: 1.1,
+  },
+  // Clicky, short kick so fast double bass stays defined
+  "metal-kit": {
+    kick: {
+      start: 175,
+      end: 50,
+      sweep: 0.035,
+      decay: 0.2,
+      click: 2.6,
+      drive: 3.2,
+    },
+    snare: { tone: 205, noiseDecay: 0.24, toneDecay: 0.11, noiseLevel: 0.75 },
+    hatFreq: 9200,
+    hatDecay: 0.06,
+    toms: [82, 112, 150],
+    tomDecay: 0.42,
   },
 };
 

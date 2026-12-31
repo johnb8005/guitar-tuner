@@ -4,6 +4,7 @@ import { Layout } from "./components/Layout";
 import { Tuner } from "./pages/Tuner";
 import { Chords } from "./pages/Chords";
 import { Cadence } from "./pages/Cadence";
+import { CouchPage } from "./couch/ui/CouchPage";
 import { ComposerPage } from "./composer/ui/ComposerPage";
 
 // Injected by build.ts so the app works when hosted under a sub-path such as
@@ -17,6 +18,7 @@ function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<ComposerPage />} />
+          <Route path="/couch" element={<CouchPage />} />
           <Route path="/tuner" element={<Tuner />} />
           <Route path="/chords" element={<Chords />} />
           <Route path="/cadence" element={<Cadence />} />
