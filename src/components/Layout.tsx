@@ -6,6 +6,7 @@ const LINKS = [
   { to: "/cadence", label: "Cadence" },
   { to: "/chords", label: "Chords" },
   { to: "/tuner", label: "Tuner" },
+  { to: "/couch", label: "Couch" },
 ];
 
 export function Layout() {
@@ -19,7 +20,7 @@ export function Layout() {
       </div>
 
       <nav className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.07] bg-zinc-950/75 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-3 py-2.5 sm:px-5">
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-2 px-2 py-2.5 sm:px-5">
           <NavLink to="/" className="flex items-center gap-2">
             <span className="grid size-8 place-items-center rounded-lg bg-gradient-to-br from-amber-400 to-pink-500 text-zinc-950 shadow-lg shadow-amber-500/20">
               <svg
@@ -51,7 +52,7 @@ export function Layout() {
                 to={l.to}
                 end={l.end}
                 className={({ isActive }) =>
-                  `rounded-lg px-2.5 py-1.5 text-xs font-medium transition sm:px-3 sm:text-sm ${
+                  `rounded-lg px-2 py-1.5 text-xs font-medium transition sm:px-3 sm:text-sm ${
                     isActive
                       ? "bg-white text-zinc-900 shadow"
                       : "text-zinc-400 hover:bg-white/5 hover:text-white"

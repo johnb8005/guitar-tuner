@@ -44,9 +44,22 @@ Also included: a guitar tuner with pitch detection, a chord library, and **Caden
 - **Embellishments** - Automatic 7th chords and chord splits at phrase endings
 - **Editable progressions** - Click any chord to swap it, split bars, add/remove bars
 
+### Couch kit
+
+Play your couch as a nine-piece drum kit at `/couch`. The microphone detects each hit and how hard it was; the webcam and a pose model work out which cushion it landed on.
+
+1. Point a camera at you and the couch, side-on, with both hands and both feet in view.
+2. Wear headphones, otherwise the microphone hears the drums as new hits.
+3. Press **Start camera and mic**, then **Teach the pads** and hit each spot four times. Pads can also be dragged.
+4. If it picks the wrong pad, raise **Wait for the camera**. If it feels late, lower it.
+
+Good light and 60 fps matter more than resolution. Audio and video stay in the browser; the pose model is downloaded from Google and jsDelivr on first use. Takes export as MIDI.
+
+Code is in `src/couch/`: `onset.ts` (transient detection, runs in an AudioWorklet), `limbs.ts` (stick tips and feet from the pose), `fuse.ts` (which pads a transient belongs to), `session.ts` (audio, camera, take) and `ui/`.
+
 ## Getting started
 
-You need [Bun](https://bun.sh) 1.4.4 or newer.
+You need [Bun](https://bun.sh) 1.5 or newer.
 
 ```bash
 bun install      # install dependencies
@@ -69,6 +82,7 @@ src/
   server.ts           Bun dev server (not used in production)
   index.css           Tailwind and global styles
   composer/           Markov composer: theory, chains, generation, audio engine, UI
+  couch/              Couch kit: hit detection, tracking, fusion, hit map
   pages/              One component per route: Tuner, Chords, Cadence
   components/         Shared UI: Layout, Visualizer, BassTab
   lib/audio.ts        Web Audio synthesis (Karplus-Strong, piano, strings, organ, drums)

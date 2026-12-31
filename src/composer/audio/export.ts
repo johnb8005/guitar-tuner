@@ -163,6 +163,26 @@ export function exportMidi(piece: Piece, mix: Mix): Blob {
   return new Blob([bytes], { type: "audio/midi" });
 }
 
+/** A free-time drum performance (times in seconds) as a one-track MIDI file. */
+export function drumTakeMidi(
+  hits: { t: number; note: number; vel: number }[],
+): Blob {
+  const PPQ = 480;
+  // 120 bpm, the MIDI default: one second is two quarter notes
+  const evs = hits.flatMap((h) => {
+    const tick = Math.round(h.t * 2 * PPQ);
+    const vel = Math.max(1, Math.min(127, Math.round(h.vel * 127)));
+    return [
+      { tick, data: [0x99, h.note, vel] },
+      { tick: tick + 30, data: [0x89, h.note, 0] },
+    ];
+  });
+  const header = chunk("MThd", [...u16(0), ...u16(1), ...u16(PPQ)]);
+  return new Blob([new Uint8Array([...header, ...encodeTrack(evs)])], {
+    type: "audio/midi",
+  });
+}
+
 function encodeTrack(events: { tick: number; data: number[] }[]): number[] {
   const out: number[] = [];
   let last = 0;

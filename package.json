@@ -5,9 +5,9 @@
   "license": "MIT",
   "private": true,
   "type": "module",
-  "packageManager": "bun@1.4.4",
+  "packageManager": "bun@1.5.0",
   "engines": {
-    "bun": ">=1.4.4"
+    "bun": ">=1.5.0"
   },
   "repository": {
     "type": "git",
@@ -26,6 +26,7 @@
     "format:check": "bun fmt --check"
   },
   "dependencies": {
+    "@mediapipe/tasks-vision": "1.5.0",
     "@types/three": "^0.182.0",
     "bun-plugin-tailwind": "^0.1.2",
     "react": "^19",
@@ -38,6 +39,6 @@
     "@types/bun": "latest",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "bun": "1.4.4"
+    "bun": "1.5.0"
   }
 }
